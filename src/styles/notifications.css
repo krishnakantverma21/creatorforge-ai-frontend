@@ -1,0 +1,307 @@
+/* =====================================
+   CREATORFORGE AI - NOTIFICATION CENTER
+===================================== */
+
+.notification-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.notification-trigger {
+  position: relative;
+}
+
+.notification-trigger-active {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.notification-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -12px;
+  z-index: 90;
+  width: min(410px, calc(100vw - 28px));
+  max-height: min(620px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e5eee9;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 55px rgba(15, 45, 34, 0.18);
+  color: #173b30;
+}
+
+.notification-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 19px 20px 15px;
+  border-bottom: 1px solid #edf2ef;
+}
+
+.notification-dropdown-header h3 {
+  margin: 0;
+  color: #153d30;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.notification-dropdown-header p {
+  margin: 5px 0 0;
+  color: #71857c;
+  font-size: 12px;
+}
+
+.notification-refresh {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e3eee8;
+  border-radius: 10px;
+  background: #f8fcf9;
+  color: #16845f;
+  cursor: pointer;
+}
+
+.notification-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.notification-spinning {
+  animation: notification-spin 0.9s linear infinite;
+}
+
+@keyframes notification-spin {
+  to { transform: rotate(360deg); }
+}
+
+.notification-mark-all {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 16px 5px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #07865f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notification-mark-all:hover,
+.notification-item-actions button:hover,
+.notification-dropdown-footer button:hover {
+  background: #effaf4;
+}
+
+.notification-list {
+  min-height: 90px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notification-empty {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 24px;
+  color: #8a9b93;
+  text-align: center;
+  font-size: 12px;
+}
+
+.notification-empty strong {
+  color: #34594b;
+  font-size: 14px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  border-top: 1px solid #f0f4f1;
+}
+
+.notification-unread {
+  background: #f5fcf8;
+}
+
+.notification-read {
+  background: #ffffff;
+}
+
+.notification-item-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e4f7ed;
+  color: #07865f;
+}
+
+.notification-type-credit_debit {
+  background: #fff3dc;
+  color: #b7791f;
+}
+
+.notification-type-credit_refund {
+  background: #e7f4ff;
+  color: #2875b8;
+}
+
+.notification-type-project_created,
+.notification-type-project_updated {
+  background: #edf0ff;
+  color: #5968bd;
+}
+
+.notification-item-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-item-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notification-item-title-row strong {
+  color: #183e31;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.notification-unread-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #0b9b6b;
+}
+
+.notification-item-content > p {
+  margin: 5px 0 7px;
+  color: #71847b;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-item-content > time {
+  color: #9aa9a2;
+  font-size: 10px;
+}
+
+.notification-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.notification-item-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #07865f;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.notification-item-actions .notification-delete {
+  color: #bd5555;
+}
+
+.notification-item-actions .notification-delete:hover {
+  background: #fff1f1;
+}
+
+.notification-dropdown-footer {
+  padding: 11px 16px;
+  border-top: 1px solid #edf2ef;
+  background: #fbfdfb;
+  text-align: center;
+}
+
+.notification-dropdown-footer button {
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #07865f;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.notification-error {
+  margin: 10px 14px 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #b83c35;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .notification-dropdown {
+    position: fixed;
+    top: 72px;
+    right: 12px;
+    max-height: calc(100vh - 88px);
+  }
+}

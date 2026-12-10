@@ -1,0 +1,653 @@
+
+/* =========================================
+   IMAGE GENERATOR PAGE
+========================================= */
+
+.image-generator-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 10px 4px 30px;
+  color: #202438;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.image-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.image-page-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7654dc;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.1px;
+  margin-bottom: 10px;
+}
+
+.image-page-header h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+  color: #202438;
+}
+
+.image-page-header p {
+  margin: 0;
+  color: #7b8093;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.image-header-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7957dc;
+  background: #f0ebff;
+  border-radius: 17px;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.image-generator-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.image-settings-card,
+.image-preview-card {
+  min-width: 0;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e9eaf1;
+  border-radius: 17px;
+  box-shadow: 0 5px 22px rgba(35, 39, 65, 0.045);
+}
+
+.image-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 19px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #eff0f5;
+  color: #7957dc;
+}
+
+.image-card-heading h2 {
+  margin: 0;
+  color: #292d40;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FORM GROUPS
+========================================= */
+
+.image-form-group {
+  margin-bottom: 22px;
+}
+
+.image-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  color: #35394d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.optional-label {
+  padding: 3px 8px;
+  color: #898da0;
+  background: #f3f3f7;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.image-form-group textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 13px 14px;
+  color: #303449;
+  background: #fbfbfd;
+  border: 1px solid #e4e5ed;
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.image-form-group textarea:focus {
+  border-color: #9274e8;
+  box-shadow: 0 0 0 3px rgba(126, 91, 220, 0.1);
+  background: #ffffff;
+}
+
+.image-form-group textarea::placeholder {
+  color: #a4a7b5;
+}
+
+.image-form-group textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.image-character-count {
+  display: block;
+  text-align: right;
+  margin-top: 6px;
+  color: #999dad;
+  font-size: 11px;
+}
+
+/* =========================================
+   RESOLUTION OPTIONS
+========================================= */
+
+.image-resolution-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.resolution-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px 5px;
+  color: #52566b;
+  background: #fbfbfd;
+  border: 1px solid #e6e7ef;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resolution-option strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.resolution-option span {
+  color: #9094a5;
+  font-size: 11px;
+}
+
+.resolution-option:hover:not(:disabled) {
+  border-color: #a58bea;
+}
+
+.resolution-option.selected {
+  color: #704bd0;
+  background: #f3efff;
+  border-color: #8c6de0;
+  box-shadow: 0 0 0 2px rgba(140, 109, 224, 0.08);
+}
+
+.resolution-option.selected span {
+  color: #856acb;
+}
+
+.resolution-option:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   GENERATE BUTTON
+========================================= */
+
+.image-generate-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 7px;
+  padding: 13px 18px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #7957df, #9872e9);
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(121, 87, 223, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.image-generate-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 19px rgba(121, 87, 223, 0.27);
+}
+
+.image-generate-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.image-processing-note {
+  margin: 12px 0 0;
+  color: #85899b;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PREVIEW AREA
+========================================= */
+
+.image-preview-area {
+  width: 100%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #f8f8fc;
+  background-image: radial-gradient(#e7e5f0 0.8px, transparent 0.8px);
+  background-size: 17px 17px;
+  border: 1px dashed #dedfea;
+  border-radius: 13px;
+}
+
+.generated-image {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.image-empty-state {
+  max-width: 300px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.image-empty-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: #8c6be0;
+  background: #eee8ff;
+  border-radius: 22px;
+}
+
+.image-empty-state h3 {
+  margin: 0 0 9px;
+  color: #373b50;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.image-empty-state p {
+  margin: 0;
+  color: #9296a7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.image-loading-state {
+  width: 100%;
+  max-width: 340px;
+  padding: 30px 20px;
+  text-align: center;
+  color: #805ce0;
+}
+
+.image-loading-state h3 {
+  margin: 18px 0 9px;
+  color: #36394d;
+  font-size: 17px;
+}
+
+.image-loading-state p {
+  color: #888da0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.image-status-label {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 13px;
+  color: #7553d0;
+  background: #eee9ff;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   GENERATION PROGRESS
+========================================= */
+
+.image-progress-container {
+  width: 100%;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.image-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #55596e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.image-progress-heading strong {
+  color: #7553d0;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.image-progress-track {
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  background: #eae6f5;
+  border-radius: 20px;
+}
+
+.image-progress-fill {
+  height: 100%;
+  min-width: 0;
+  background: linear-gradient(90deg, #7957dc, #ad8bf3);
+  border-radius: 20px;
+  transition: width 0.45s ease;
+}
+
+.image-progress-description {
+  margin: 9px 0 0 !important;
+  color: #9699a9 !important;
+  font-size: 11px !important;
+  text-align: center;
+}
+
+/* =========================================
+   CANCEL GENERATION BUTTON
+========================================= */
+
+.image-cancel-button {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 11px 15px;
+  color: #d04451;
+  background: #fff4f4;
+  border: 1px solid #f2d0d3;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-cancel-button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #d94d59;
+  border-color: #d94d59;
+  box-shadow: 0 4px 12px rgba(217, 77, 89, 0.16);
+}
+
+.image-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.image-spinning {
+  animation: image-spin 1.2s linear infinite;
+}
+
+@keyframes image-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.image-error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 15px;
+  padding: 12px 13px;
+  color: #c34646;
+  background: #fff1f1;
+  border: 1px solid #f6d7d7;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.image-error-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.image-success-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 15px;
+  padding: 12px 13px;
+  color: #21865f;
+  background: #edfaf4;
+  border: 1px solid #cceedd;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.image-success-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* =========================================
+   PREVIEW ACTIONS
+========================================= */
+
+.image-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.image-download-button,
+.image-reset-button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.image-download-button {
+  color: #ffffff;
+  background: #7957dc;
+  border: 1px solid #7957dc;
+}
+
+.image-download-button:hover {
+  background: #6744c5;
+}
+
+.image-reset-button {
+  color: #6250a1;
+  background: #f4f0ff;
+  border: 1px solid #e6defb;
+}
+
+.image-reset-button:hover {
+  background: #ebe4ff;
+}
+
+.image-completion-status {
+  margin-top: 14px;
+  color: #24976a;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+  .image-generator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .image-preview-area {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .image-generator-page {
+    padding: 5px 0 20px;
+  }
+
+  .image-page-header {
+    margin-bottom: 20px;
+  }
+
+  .image-header-icon {
+    width: 47px;
+    height: 47px;
+  }
+
+  .image-settings-card,
+  .image-preview-card {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .image-resolution-options {
+    gap: 6px;
+  }
+
+  .resolution-option {
+    padding: 11px 3px;
+  }
+
+  .resolution-option strong {
+    font-size: 10px;
+  }
+
+  .resolution-option span {
+    font-size: 10px;
+  }
+
+  .image-preview-area {
+    min-height: 290px;
+  }
+
+  .image-preview-actions {
+    flex-direction: column;
+  }
+
+  .image-download-button,
+  .image-reset-button {
+    flex: auto;
+    width: 100%;
+  }
+
+  .image-loading-state {
+    padding: 25px 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .image-spinning {
+    animation: none;
+  }
+
+  .image-progress-fill {
+    transition: none;
+  }
+}
